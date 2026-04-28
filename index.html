@@ -661,16 +661,22 @@
         </div>
     </div>
 
-    <div id="report-modal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden">
-        <div class="bg-white p-6 rounded dark:bg-gray-800 dark:text-gray-200">
-            <h2 class="text-xl font-bold mb-4">Project Report</h2>
+    <div id="report-modal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden z-50">
+        <div class="bg-white p-6 rounded-lg shadow-xl dark:bg-gray-800 dark:text-gray-200 w-[650px] max-w-[90vw] max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="report-modal-title" class="text-2xl font-bold">报告</h2>
+                <button id="close-report-modal-btn" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
             <div id="report-content">
             </div>
-            <button id="close-report-btn" class="mt-4 bg-blue-500 text-white p-2 rounded">Close</button>
         </div>
     </div>
 
-    <div id="settings-modal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden">
+    <div id="settings-modal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden z-40">
         <div class="bg-white p-6 rounded-lg shadow-lg dark:bg-gray-800 dark:text-gray-200 w-[600px] max-w-[90vw] max-h-[90vh] overflow-y-auto">
             <h2 class="text-xl font-bold mb-4">Settings</h2>
             <div class="space-y-6">
@@ -783,28 +789,39 @@
                 <!-- Keyboard Shortcuts -->
                 <div>
                     <h3 class="font-semibold mb-3 text-lg">⌨️ Keyboard Shortcuts</h3>
-                    <div class="space-y-3 pl-2 text-sm">
-                        <div class="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pl-2 text-sm">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded">
                             <span>Start/Pause Pomodoro</span>
-                            <kbd class="px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-xs">Ctrl + Space</kbd>
+                            <kbd class="px-3 py-1.5 bg-gray-200 dark:bg-gray-600 rounded text-xs font-mono">Ctrl + Space</kbd>
                         </div>
-                        <div class="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded">
                             <span>Stop Pomodoro</span>
-                            <kbd class="px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-xs">Ctrl + Shift + S</kbd>
+                            <kbd class="px-3 py-1.5 bg-gray-200 dark:bg-gray-600 rounded text-xs font-mono">Ctrl + Shift + S</kbd>
                         </div>
-                        <div class="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded">
                             <span>Toggle Focus Mode</span>
-                            <kbd class="px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-xs">Ctrl + F</kbd>
+                            <kbd class="px-3 py-1.5 bg-gray-200 dark:bg-gray-600 rounded text-xs font-mono">Ctrl + Shift + F</kbd>
                         </div>
-                        <div class="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded">
                             <span>New Task</span>
-                            <kbd class="px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-xs">Ctrl + N</kbd>
+                            <kbd class="px-3 py-1.5 bg-gray-200 dark:bg-gray-600 rounded text-xs font-mono">Alt + N</kbd>
                         </div>
-                        <div class="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded">
+                            <span>New Project</span>
+                            <kbd class="px-3 py-1.5 bg-gray-200 dark:bg-gray-600 rounded text-xs font-mono">Alt + P</kbd>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded">
                             <span>Search Tasks</span>
-                            <kbd class="px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-xs">Ctrl + /</kbd>
+                            <kbd class="px-3 py-1.5 bg-gray-200 dark:bg-gray-600 rounded text-xs font-mono">Alt + F</kbd>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded md:col-span-2">
+                            <span>Quick Switch Project (1-9)</span>
+                            <kbd class="px-3 py-1.5 bg-gray-200 dark:bg-gray-600 rounded text-xs font-mono">Alt + 1~9</kbd>
                         </div>
                     </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-3 pl-2">
+                        💡 提示：在输入框中输入时快捷键不会触发，避免冲突
+                    </p>
                 </div>
                 
                 <!-- Data Management -->
@@ -1770,16 +1787,42 @@
             document.getElementById('dark-mode-toggle').addEventListener('click', toggleDarkMode);
             document.getElementById('settings-btn').addEventListener('click', showSettings);
             document.getElementById('report-btn').addEventListener('click', showReport);
-            document.getElementById('close-report-btn').addEventListener('click', hideReport);
-            document.getElementById('search-input').addEventListener('input', (e) => {
-                searchTerm = e.target.value.toLowerCase();
-                renderTaskList();
-            });
-            document.getElementById('hide-completed-btn').addEventListener('click', () => {
-                hideCompleted = !hideCompleted;
-                document.getElementById('hide-completed-btn').classList.toggle('bg-gray-200');
-                renderTaskList();
-            });
+            
+            const closeReportBtn = document.getElementById('close-report-btn');
+            if (closeReportBtn) {
+                closeReportBtn.addEventListener('click', hideReport);
+            }
+            
+            const closeReportModalBtn = document.getElementById('close-report-modal-btn');
+            if (closeReportModalBtn) {
+                closeReportModalBtn.addEventListener('click', hideReport);
+            }
+            
+            const reportModal = document.getElementById('report-modal');
+            if (reportModal) {
+                reportModal.addEventListener('click', (e) => {
+                    if (e.target === e.currentTarget) {
+                        hideReport();
+                    }
+                });
+            }
+            
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchTerm = e.target.value.toLowerCase();
+                    renderTaskList();
+                });
+            }
+            
+            const hideCompletedBtn = document.getElementById('hide-completed-btn');
+            if (hideCompletedBtn) {
+                hideCompletedBtn.addEventListener('click', () => {
+                    hideCompleted = !hideCompleted;
+                    hideCompletedBtn.classList.toggle('bg-gray-200');
+                    renderTaskList();
+                });
+            }
             
             const priorityFilter = document.getElementById('priority-filter');
             if (priorityFilter) {
@@ -1795,12 +1838,35 @@
                 });
             }
             
-            document.getElementById('close-settings').addEventListener('click', hideSettings);
-            document.getElementById('sound-select').addEventListener('change', handleSoundSelection);
-            document.getElementById('test-sound-btn').addEventListener('click', testSound);
-            document.getElementById('close-timer-complete').addEventListener('click', closeTimerComplete);
-            document.getElementById('silence-mode').addEventListener('change', saveSettings);
-            document.getElementById('pomodoro-duration').addEventListener('change', saveSettings);
+            const closeSettingsBtn = document.getElementById('close-settings');
+            if (closeSettingsBtn) {
+                closeSettingsBtn.addEventListener('click', hideSettings);
+            }
+            
+            const soundSelect = document.getElementById('sound-select');
+            if (soundSelect) {
+                soundSelect.addEventListener('change', handleSoundSelection);
+            }
+            
+            const testSoundBtn = document.getElementById('test-sound-btn');
+            if (testSoundBtn) {
+                testSoundBtn.addEventListener('click', testSound);
+            }
+            
+            const closeTimerCompleteBtn = document.getElementById('close-timer-complete');
+            if (closeTimerCompleteBtn) {
+                closeTimerCompleteBtn.addEventListener('click', closeTimerComplete);
+            }
+            
+            const silenceMode = document.getElementById('silence-mode');
+            if (silenceMode) {
+                silenceMode.addEventListener('change', saveSettings);
+            }
+            
+            const pomodoroDuration = document.getElementById('pomodoro-duration');
+            if (pomodoroDuration) {
+                pomodoroDuration.addEventListener('change', saveSettings);
+            }
             
             document.addEventListener('keydown', handleKeyDown);
             
@@ -4374,31 +4440,162 @@
         function showReportModal(title, report) {
             const modal = document.getElementById('report-modal');
             const content = document.getElementById('report-content');
+            const titleEl = document.getElementById('report-modal-title');
             
-            let html = `<h3 class="text-xl font-bold mb-4">${title}</h3>`;
-            html += `<div class="space-y-4">`;
-            
-            if (report.date) html += `<p><strong>日期:</strong> ${report.date}</p>`;
-            if (report.weekStart) html += `<p><strong>周:</strong> ${report.weekStart} - ${report.weekEnd}</p>`;
-            if (report.month) html += `<p><strong>月:</strong> ${report.month}</p>`;
-            
-            html += `<p><strong>总番茄数:</strong> ${report.totalPomodoros}</p>`;
-            html += `<p><strong>总时间:</strong> ${report.totalTime}</p>`;
-            html += `<p><strong>完成任务:</strong> ${report.completedTasks}</p>`;
-            
-            if (report.projects && report.projects.length > 0) {
-                html += `<h4 class="font-semibold mt-4">项目统计:</h4>`;
-                html += `<ul class="list-disc pl-5">`;
-                report.projects.forEach(p => {
-                    html += `<li>${p.name}: ${p.completedTasks}/${p.tasks} 任务完成</li>`;
-                });
-                html += `</ul>`;
+            if (titleEl) {
+                titleEl.textContent = title;
             }
+            
+            let html = '';
+            
+            html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">`;
+            
+            html += `
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 p-5 rounded-xl text-white shadow-lg">
+                    <div class="text-sm opacity-90 mb-1">总番茄数</div>
+                    <div class="text-3xl font-bold">${report.totalPomodoros}</div>
+                    <div class="text-xs opacity-75 mt-1">🍅 个番茄钟</div>
+                </div>
+            `;
+            
+            html += `
+                <div class="bg-gradient-to-br from-green-500 to-green-600 p-5 rounded-xl text-white shadow-lg">
+                    <div class="text-sm opacity-90 mb-1">总专注时间</div>
+                    <div class="text-3xl font-bold">${report.totalTime}</div>
+                    <div class="text-xs opacity-75 mt-1">⏱️ 有效专注</div>
+                </div>
+            `;
+            
+            html += `
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 p-5 rounded-xl text-white shadow-lg">
+                    <div class="text-sm opacity-90 mb-1">完成任务</div>
+                    <div class="text-3xl font-bold">${report.completedTasks}</div>
+                    <div class="text-xs opacity-75 mt-1">✅ 任务完成</div>
+                </div>
+            `;
             
             html += `</div>`;
             
+            if (report.date || report.weekStart || report.month) {
+                html += `<div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg mb-6">`;
+                if (report.date) {
+                    html += `<div class="text-center">
+                        <span class="text-gray-500 dark:text-gray-400">📅 报告日期：</span>
+                        <span class="font-semibold text-gray-800 dark:text-gray-200">${report.date}</span>
+                    </div>`;
+                }
+                if (report.weekStart) {
+                    html += `<div class="text-center">
+                        <span class="text-gray-500 dark:text-gray-400">📆 报告周：</span>
+                        <span class="font-semibold text-gray-800 dark:text-gray-200">${report.weekStart} ~ ${report.weekEnd}</span>
+                    </div>`;
+                }
+                if (report.month) {
+                    html += `<div class="text-center">
+                        <span class="text-gray-500 dark:text-gray-400">🗓️ 报告月：</span>
+                        <span class="font-semibold text-gray-800 dark:text-gray-200">${report.month}</span>
+                    </div>`;
+                }
+                html += `</div>`;
+            }
+            
+            if (report.dailyData && Object.keys(report.dailyData).length > 0) {
+                html += `<div class="mb-6">`;
+                html += `<h4 class="font-semibold text-lg mb-3 flex items-center gap-2">
+                    <span>📊 每日统计</span>
+                </h4>`;
+                html += `<div class="overflow-x-auto">`;
+                html += `<table class="w-full text-sm">`;
+                html += `<thead class="bg-gray-100 dark:bg-gray-700">`;
+                html += `<tr>`;
+                html += `<th class="px-4 py-2 text-left">日期</th>`;
+                html += `<th class="px-4 py-2 text-right">番茄数</th>`;
+                html += `<th class="px-4 py-2 text-right">时间</th>`;
+                html += `</tr>`;
+                html += `</thead>`;
+                html += `<tbody>`;
+                for (const [date, data] of Object.entries(report.dailyData)) {
+                    html += `<tr class="border-b border-gray-200 dark:border-gray-600">`;
+                    html += `<td class="px-4 py-2">${date}</td>`;
+                    html += `<td class="px-4 py-2 text-right">${data.pomodoros} 🍅</td>`;
+                    html += `<td class="px-4 py-2 text-right">${formatTime(data.time)}</td>`;
+                    html += `</tr>`;
+                }
+                html += `</tbody>`;
+                html += `</table>`;
+                html += `</div>`;
+                html += `</div>`;
+            }
+            
+            if (report.projects && report.projects.length > 0) {
+                html += `<div class="mb-6">`;
+                html += `<h4 class="font-semibold text-lg mb-3 flex items-center gap-2">
+                    <span>📁 项目统计</span>
+                </h4>`;
+                html += `<div class="space-y-3">`;
+                report.projects.forEach(p => {
+                    const progress = p.tasks > 0 ? Math.round((p.completedTasks / p.tasks) * 100) : 0;
+                    html += `
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium">${p.name}</span>
+                                <span class="text-sm text-gray-600 dark:text-gray-400">
+                                    ${p.completedTasks}/${p.tasks} 任务
+                                </span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2.5">
+                                <div class="bg-green-500 h-2.5 rounded-full transition-all duration-500" 
+                                     style="width: ${progress}%"></div>
+                            </div>
+                            <div class="text-right text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                ${progress}% 完成
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+                html += `</div>`;
+            }
+            
+            html += `
+                <div class="flex justify-center gap-3 pt-4 border-t dark:border-gray-700">
+                    <button id="export-report-excel-btn" class="px-6 py-2.5 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        导出 Excel
+                    </button>
+                    <button id="export-report-pdf-btn" class="px-6 py-2.5 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                        导出 PDF
+                    </button>
+                </div>
+            `;
+            
             content.innerHTML = html;
             modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                const excelBtn = document.getElementById('export-report-excel-btn');
+                const pdfBtn = document.getElementById('export-report-pdf-btn');
+                
+                if (excelBtn) {
+                    excelBtn.onclick = () => {
+                        exportToExcel();
+                    };
+                }
+                if (pdfBtn) {
+                    pdfBtn.onclick = () => {
+                        exportToPDF();
+                    };
+                }
+            }, 50);
+        }
+        
+        function showReport(title, report) {
+            showReportModal(title, report);
         }
         
         // ==================== 导出功能 ====================
@@ -4585,10 +4782,52 @@ Generated: ${new Date().toLocaleString()}
             }
         }
         
-        // ==================== 键盘快捷键扩展 ====================
+        function isInputElement(element) {
+            return (
+                element.tagName === 'INPUT' ||
+                element.tagName === 'TEXTAREA' ||
+                element.tagName === 'SELECT' ||
+                element.isContentEditable
+            );
+        }
+        
         function handleKeyDown(e) {
+            if (isInputElement(e.target)) {
+                return;
+            }
+            
             if (e.ctrlKey || e.metaKey) {
-                switch (e.key) {
+                if (e.shiftKey) {
+                    switch (e.key.toLowerCase()) {
+                        case 'f':
+                            e.preventDefault();
+                            toggleFocusMode();
+                            break;
+                        case 's':
+                            e.preventDefault();
+                            if (currentPomodoroTask) {
+                                stopPomodoro();
+                            }
+                            break;
+                    }
+                } else {
+                    switch (e.key.toLowerCase()) {
+                        case ' ':
+                            e.preventDefault();
+                            if (currentPomodoroTask) {
+                                if (isPomodoroRunning) {
+                                    pausePomodoro();
+                                } else {
+                                    resumePomodoro();
+                                }
+                            }
+                            break;
+                    }
+                }
+            }
+            
+            if (e.altKey) {
+                switch (e.key.toLowerCase()) {
                     case 'n':
                         e.preventDefault();
                         document.getElementById('new-task-title').focus();
@@ -4597,36 +4836,28 @@ Generated: ${new Date().toLocaleString()}
                         e.preventDefault();
                         document.getElementById('new-project-name').focus();
                         break;
-                    case '/':
+                    case 'f':
                         e.preventDefault();
                         document.getElementById('search-input').focus();
                         break;
-                    case 'f':
+                    case '1':
+                    case '2':
+                    case '3':
+                    case '4':
+                    case '5':
+                    case '6':
+                    case '7':
+                    case '8':
+                    case '9':
                         e.preventDefault();
-                        toggleFocusMode();
-                        break;
-                    case ' ':
-                        e.preventDefault();
-                        if (currentPomodoroTask) {
-                            if (isPomodoroRunning) {
-                                pausePomodoro();
-                            } else {
-                                resumePomodoro();
-                            }
+                        const index = parseInt(e.key) - 1;
+                        if (projects[index]) {
+                            selectProject(projects[index].id);
                         }
                         break;
                 }
             }
-            
-            if (e.ctrlKey && e.shiftKey && e.key === 'S') {
-                e.preventDefault();
-                if (currentPomodoroTask) {
-                    stopPomodoro();
-                }
-            }
         }
-        
-        // ==================== 任务渲染扩展 ====================
         function createTaskElement(task, level = 0) {
             const container = document.createElement('div');
             container.style.marginLeft = `${level * 24}px`;
