@@ -1768,6 +1768,7 @@
                 }
             });
             document.getElementById('dark-mode-toggle').addEventListener('click', toggleDarkMode);
+            document.getElementById('settings-btn').addEventListener('click', showSettings);
             document.getElementById('report-btn').addEventListener('click', showReport);
             document.getElementById('close-report-btn').addEventListener('click', hideReport);
             document.getElementById('search-input').addEventListener('input', (e) => {
@@ -1793,6 +1794,13 @@
                     renderTaskList();
                 });
             }
+            
+            document.getElementById('close-settings').addEventListener('click', hideSettings);
+            document.getElementById('sound-select').addEventListener('change', handleSoundSelection);
+            document.getElementById('test-sound-btn').addEventListener('click', testSound);
+            document.getElementById('close-timer-complete').addEventListener('click', closeTimerComplete);
+            document.getElementById('silence-mode').addEventListener('change', saveSettings);
+            document.getElementById('pomodoro-duration').addEventListener('change', saveSettings);
             
             document.addEventListener('keydown', handleKeyDown);
             
@@ -1888,26 +1896,6 @@
                 closeTimeEntryModal();
             }
         }
-
-        function handleKeyDown(e) {
-            if (e.ctrlKey || e.metaKey) {
-                switch (e.key) {
-                    case 'n':
-                        e.preventDefault();
-                        document.getElementById('new-task-title').focus();
-                        break;
-                    case 'p':
-                        e.preventDefault();
-                        document.getElementById('new-project-name').focus();
-                        break;
-                    case '/':
-                        e.preventDefault();
-                        document.getElementById('search-input').focus();
-                        break;
-                }
-            }
-        }
-
 
         function renderProjectList() {
             const projectList = document.getElementById('project-list');
@@ -4615,9 +4603,7 @@ Generated: ${new Date().toLocaleString()}
                         break;
                     case 'f':
                         e.preventDefault();
-                        if (e.shiftKey) {
-                            toggleFocusMode();
-                        }
+                        toggleFocusMode();
                         break;
                     case ' ':
                         e.preventDefault();
